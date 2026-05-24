@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngữ Pháp Hán Ngữ Hiện Đại - Chương 4</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Custom Styles for aesthetics */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; }
+        .tab-content { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .tab-content.active { display: block; }
+        .sub-tab-content { display: none; animation: fadeIn 0.2s ease-in-out; }
+        .sub-tab-content.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mindmap Styles */
+        .node { background: white; border-radius: 8px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; border-top: 4px solid #3b82f6; position: relative; z-index: 2; width: 100%; max-width: 200px; margin: 0 auto;}
+        .node-primary { border-top-color: #1d4ed8; background: #eff6ff; font-weight: bold; }
+        .node-secondary { border-top-color: #10b981; }
+        .node-tertiary { border-top-color: #f59e0b; }
+        
+        .tree-line-v { width: 2px; height: 30px; background-color: #cbd5e1; margin: 0 auto; }
+        .tree-line-h { height: 2px; background-color: #cbd5e1; flex-grow: 1; }
+        
+        /* Quiz Styles */
+        .option-btn { transition: all 0.2s; }
+        .option-btn:hover:not(:disabled) { background-color: #e5e7eb; }
+        .option-btn.selected { background-color: #bfdbfe; border-color: #3b82f6; }
+        .option-btn.correct { background-color: #d1fae5; border-color: #10b981; color: #065f46; }
+        .option-btn.wrong { background-color: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        
+        /* Typography specifics */
+        .hanzi { font-family: 'KaiTi', 'SimSun', serif; font-size: 1.1em; color: #1e3a8a; }
+    </style>
+</head>
+<body class="text-gray-800 h-screen flex flex-col overflow-hidden">
+
+    <!-- Header -->
+    <header class="bg-blue-700 text-white shadow-lg z-10 shrink-0">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+            <h1 class="text-2xl font-bold flex items-center gap-2">
+                <i class="fas fa-book-open"></i> Ngữ Pháp Hán Ngữ Hiện Đại <span class="text-blue-200 text-lg font-normal ml-2">| Chương 4</span>
+            </h1>
+            <p class="text-sm text-blue-100 mt-2 md:mt-0">Hệ thống phân tích & Ôn tập tương tác</p>
+        </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="bg-white border-b border-gray-200 shadow-sm shrink-0 overflow-x-auto">
+        <div class="max-w-7xl mx-auto px-4 flex gap-2 md:gap-6 min-w-max">
+            <button onclick="openTab('tab-sodo', this)" class="main-tab-btn active text-blue-600 border-b-2 border-blue-600 py-4 px-3 font-medium hover:text-blue-800 transition">
+                <i class="fas fa-sitemap mr-2"></i>Sơ đồ tổng thể
+            </button>
+            <button onclick="openTab('tab-kienthuc', this)" class="main-tab-btn text-gray-500 hover:text-gray-700 py-4 px-3 font-medium border-b-2 border-transparent transition">
+                <i class="fas fa-graduation-cap mr-2"></i>Kiến thức chi tiết
+            </button>
+            <button onclick="openTab('tab-loi', this)" class="main-tab-btn text-gray-500 hover:text-gray-700 py-4 px-3 font-medium border-b-2 border-transparent transition">
+                <i class="fas fa-exclamation-triangle mr-2"></i>Lỗi sai thường gặp
+            </button>
+            <button onclick="openTab('tab-ontap', this)" class="main-tab-btn text-gray-500 hover:text-gray-700 py-4 px-3 font-medium border-b-2 border-transparent transition">
+                <i class="fas fa-pencil-alt mr-2"></i>Ôn tập Trắc nghiệm
+            </button>
+            <button onclick="openTab('tab-tongket', this)" class="main-tab-btn text-gray-500 hover:text-gray-700 py-4 px-3 font-medium border-b-2 border-transparent transition">
+                <i class="fas fa-flag-checkered mr-2"></i>Tổng kết
+            </button>
+        </div>
+    </nav>
+
+    <!-- Content Area -->
+    <main class="flex-grow overflow-y-auto bg-gray-50 p-4 md:p-8">
+        <div class="max-w-7xl mx-auto">
+
+            <!-- TAB 1: SƠ ĐỒ TỔNG THỂ -->
+            <div id="tab-sodo" class="tab-content active">
+                <div class="bg-white p-6 rounded-xl shadow-sm mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 border-l-4 border-blue-500 pl-3">Sơ đồ Cấu trúc Ngữ pháp Hán ngữ</h2>
+                    <p class="text-gray-600 mb-8">Bản đồ tư duy hệ thống hóa các khái niệm, đơn vị và thành phần cơ bản trong chương 4.</p>
+                    
+                    <div class="flex flex-col items-center overflow-x-auto pb-8">
+                        <!-- Level 1 -->
+                        <div class="node node-primary w-64">
+                            <h3 class="text-lg">NGỮ PHÁP (语法)</h3>
+                            <p class="text-xs text-gray-500 mt-1">Quy luật cấu tạo đơn vị ngôn ngữ</p>
+                        </div>
+                        <div class="tree-line-v"></div>
+                        
+                        <!-- Level 2 container -->
+                        <div class="flex justify-between w-full min-w-[800px] relative">
+                            <div class="absolute top-0 left-[12.5%] right-[12.5%] h-px bg-gray-300"></div>
+                            
+                            <!-- Branch 1: Đơn vị ngữ pháp -->
+                            <div class="flex flex-col items-center w-1/4 pt-4">
+                                <div class="w-px h-4 bg-gray-300 absolute top-0"></div>
+                                <div class="node node-secondary">
+                                    <h4>Đơn vị Ngữ pháp<br>(语法单位)</h4>
+                                </div>
+                                <div class="tree-line-v h-6"></div>
+                                <div class="flex flex-col gap-2 w-full px-4">
+                                    <div class="bg-gray-50 p-2 text-sm text-center border rounded">1. Ngữ tố (语素)</div>
+                                    <div class="bg-gray-50 p-2 text-sm text-center border rounded">2. Từ (词)</div>
+                                    <div class="bg-gray-50 p-2 text-sm text-center border rounded">3. Cụm từ (短语)</div>
+                                    <div class="bg-gray-50 p-2 text-sm text-center border rounded">4. Câu (句子)</div>
+                                </div>
+                            </div>
+
+                            <!-- Branch 2: Từ loại -->
+                            <div class="flex flex-col items-center w-1/4 pt-4">
+                                <div class="w-px h-4 bg-gray-300 absolute top-0"></div>
+                                <div class="node node-secondary">
+                                    <h4>Từ loại<br>(词类)</h4>
+                                </div>
+                                <div class="tree-line-v h-6"></div>
+                                <div class="flex flex-col gap-2 w-full px-4 text-sm">
+                                    <div class="bg-blue-50 p-2 border rounded border-blue-200">
+                                        <strong>Thực từ (实词):</strong><br>Danh, Động, Tính, Số, Lượng, Đại
+                                    </div>
+                                    <div class="bg-red-50 p-2 border rounded border-red-200">
+                                        <strong>Hư từ (虚词):</strong><br>Phó, Giới, Liên, Trợ, Thán, Tượng thanh
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Branch 3: Thành phần câu -->
+                            <div class="flex flex-col items-center w-1/4 pt-4">
+                                <div class="w-px h-4 bg-gray-300 absolute top-0"></div>
+                                <div class="node node-secondary">
+                                    <h4>Thành phần câu<br>(句法成分)</h4>
+                                </div>
+                                <div class="tree-line-v h-6"></div>
+                                <div class="flex flex-wrap justify-center gap-2 w-full px-2 text-sm">
+                                    <span class="bg-indigo-50 px-2 py-1 border rounded">Chủ ngữ (主)</span>
+                                    <span class="bg-indigo-50 px-2 py-1 border rounded">Vị ngữ (谓)</span>
+                                    <span class="bg-indigo-50 px-2 py-1 border rounded">Tân ngữ (宾)</span>
+                                    <span class="bg-indigo-50 px-2 py-1 border rounded">Định ngữ (定)</span>
+                                    <span class="bg-indigo-50 px-2 py-1 border rounded">Trạng ngữ (状)</span>
+                                    <span class="bg-indigo-50 px-2 py-1 border rounded">Bổ ngữ (补)</span>
+                                </div>
+                            </div>
+
+                            <!-- Branch 4: Dấu câu -->
+                            <div class="flex flex-col items-center w-1/4 pt-4">
+                                <div class="w-px h-4 bg-gray-300 absolute top-0"></div>
+                                <div class="node node-secondary">
+                                    <h4>Dấu câu<br>(标点符号)</h4>
+                                </div>
+                                <div class="tree-line-v h-6"></div>
+                                <div class="flex flex-col gap-2 w-full px-4 text-sm">
+                                    <div class="bg-gray-50 p-2 border rounded text-center">Dấu ngắt câu (点号)</div>
+                                    <div class="bg-gray-50 p-2 border rounded text-center">Dấu ngoặc/hiệu (标号)</div>
+                                    <div class="bg-gray-50 p-2 border rounded text-center text-xs text-gray-500">17 loại thông dụng & các loại đặc biệt</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: KIẾN THỨC CHI TIẾT -->
+            <div id="tab-kienthuc" class="tab-content h-full">
+                <div class="flex flex-col md:flex-row gap-6 h-full">
+                    <!-- Sidebar for Sub-tabs -->
+                    <div class="w-full md:w-1/4 bg-white rounded-xl shadow-sm p-2 flex flex-col gap-1 shrink-0 h-fit">
+                        <h3 class="text-gray-500 text-xs font-bold uppercase tracking-wider p-3 pb-1">Mục lục</h3>
+                        <button onclick="openSubTab('sub-khaiquat', this)" class="sub-tab-btn active text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-blue-50 text-blue-700 bg-blue-50 transition">1. Khái quát Ngữ pháp</button>
+                        <button onclick="openSubTab('sub-donvi', this)" class="sub-tab-btn text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-gray-100 text-gray-700 transition">2. Bốn cấp độ Đơn vị</button>
+                        <button onclick="openSubTab('sub-thanhphan', this)" class="sub-tab-btn text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-gray-100 text-gray-700 transition">3. Thành phần Cú pháp</button>
+                        <button onclick="openSubTab('sub-tuloai', this)" class="sub-tab-btn text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-gray-100 text-gray-700 transition">4. Hệ thống Từ loại</button>
+                        <button onclick="openSubTab('sub-daucau', this)" class="sub-tab-btn text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-gray-100 text-gray-700 transition">5. Quy tắc Dấu câu</button>
+                    </div>
+
+                    <!-- Detail Content Area -->
+                    <div class="w-full md:w-3/4 bg-white rounded-xl shadow-sm p-6 overflow-y-auto">
+                        
+                        <!-- 1. Khái quát -->
+                        <div id="sub-khaiquat" class="sub-tab-content active">
+                            <h2 class="text-2xl font-bold mb-4 border-b pb-2">1. Ngữ pháp và Hệ thống ngữ pháp (语法概说)</h2>
+                            <div class="space-y-4">
+                                <p><strong>Ngữ pháp là gì?</strong> Ngữ pháp là một trong ba yếu tố cấu thành ngôn ngữ (Ngữ âm, Từ vựng, Ngữ pháp). Nó là quy tắc kết hợp ngôn ngữ, chỉ quy tắc cấu tạo thành các đơn vị ngôn ngữ có ý nghĩa như từ, cụm từ, câu.</p>
+                                <p>Ví dụ phân tích: Bốn từ <span class="hanzi">“不、糖、吃、我”</span> (Không, kẹo, ăn, tôi). Nếu chỉ có vật liệu, không có quy tắc, chúng không thành câu.</p>
+                                <ul class="list-disc pl-6 space-y-2">
+                                    <li>❌ <span class="hanzi">我不糖吃。</span> (Sai ngữ pháp)</li>
+                                    <li>❌ <span class="hanzi">糖不吃我。</span> (Sai logic ngữ nghĩa)</li>
+                                    <li>✅ <span class="hanzi">我不吃糖。</span> (Đúng: Chủ + Phó từ + Vị + Tân)</li>
+                                    <li>✅ <span class="hanzi">糖，我不吃。</span> (Đúng: Đưa tân ngữ lên làm chủ đề, hợp logic "Người chịu tác động + (Kẻ tác động + Hành động)").</li>
+                                </ul>
+                                <div class="bg-yellow-50 border border-yellow-200 p-4 rounded mt-4">
+                                    <h4 class="font-bold text-yellow-800">Tính chất của ngữ pháp:</h4>
+                                    <ol class="list-decimal pl-5 mt-2 text-sm text-yellow-900 space-y-1">
+                                        <li><strong>Tính trừu tượng (抽象性):</strong> Rút ra từ vô số câu cụ thể, không quan tâm ý nghĩa cụ thể mà chỉ xét cấu trúc.</li>
+                                        <li><strong>Tính ổn định vững chắc (稳固性):</strong> Biến đổi rất chậm so với từ vựng.</li>
+                                        <li><strong>Tính dân tộc (民族性):</strong> Mỗi ngôn ngữ có quy tắc riêng. Ví dụ: Tiếng Hán định ngữ luôn đứng trước trung tâm ngữ.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Đơn vị -->
+                        <div id="sub-donvi" class="sub-tab-content">
+                            <h2 class="text-2xl font-bold mb-4 border-b pb-2">2. Bốn cấp độ Đơn vị Ngữ pháp (四级语法单位)</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="border rounded p-4 shadow-sm border-blue-200 bg-blue-50">
+                                    <h3 class="text-lg font-bold text-blue-800">1. Ngữ tố (语素)</h3>
+                                    <p class="text-sm mt-2">Đơn vị nhỏ nhất có âm và nghĩa. Không thể chia nhỏ hơn nữa.</p>
+                                    <p class="text-sm text-gray-600 mt-1">VD: <span class="hanzi">人, 伟, 葡, 萄</span></p>
+                                </div>
+                                <div class="border rounded p-4 shadow-sm border-green-200 bg-green-50">
+                                    <h3 class="text-lg font-bold text-green-800">2. Từ (词)</h3>
+                                    <p class="text-sm mt-2">Đơn vị cấu tạo câu nhỏ nhất có thể vận dụng độc lập. Do ngữ tố tạo thành.</p>
+                                    <p class="text-sm text-gray-600 mt-1">VD: <span class="hanzi">人民, 伟大, 葡萄</span></p>
+                                </div>
+                                <div class="border rounded p-4 shadow-sm border-purple-200 bg-purple-50">
+                                    <h3 class="text-lg font-bold text-purple-800">3. Cụm từ (短语/词组)</h3>
+                                    <p class="text-sm mt-2">Tổ hợp của các từ kết hợp theo quy tắc ngữ pháp nhất định.</p>
+                                    <p class="text-sm text-gray-600 mt-1">VD: <span class="hanzi">伟大的人民, 吃葡萄</span></p>
+                                </div>
+                                <div class="border rounded p-4 shadow-sm border-red-200 bg-red-50">
+                                    <h3 class="text-lg font-bold text-red-800">4. Câu (句子)</h3>
+                                    <p class="text-sm mt-2">Đơn vị biểu đạt ý nghĩ trọn vẹn, có ngữ điệu, có ngắt nghỉ.</p>
+                                    <p class="text-sm text-gray-600 mt-1">VD: <span class="hanzi">人民是伟大的。</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Thành phần -->
+                        <div id="sub-thanhphan" class="sub-tab-content">
+                            <h2 class="text-2xl font-bold mb-4 border-b pb-2">3. Thành phần Cú pháp (句法成分)</h2>
+                            <p class="mb-4">Trong câu có vị ngữ là động từ, vị trí tương đối của các thành phần như sau:</p>
+                            
+                            <div class="bg-gray-800 text-white p-4 rounded-lg text-center overflow-x-auto mb-6">
+                                <p class="whitespace-nowrap text-lg">
+                                    <span class="text-pink-400">[Trạng ngữ]</span> + 
+                                    <span class="text-blue-300">(Định ngữ)</span> + 
+                                    <span class="text-blue-500 font-bold border-b-2 border-white pb-1">CHỦ NGỮ</span> || 
+                                    <span class="text-pink-400">[Trạng ngữ]</span> + 
+                                    <span class="text-green-400 font-bold border-b-2 border-white pb-1">VỊ NGỮ</span> + 
+                                    <span class="text-yellow-400">&lt;Bổ ngữ&gt;</span> + 
+                                    <span class="text-blue-300">(Định ngữ)</span> + 
+                                    <span class="text-purple-400 font-bold">TÂN NGỮ</span>
+                                </p>
+                            </div>
+
+                            <table class="w-full border-collapse border border-gray-300">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="border p-2">Thành phần</th>
+                                        <th class="border p-2">Ký hiệu</th>
+                                        <th class="border p-2">Chức năng</th>
+                                        <th class="border p-2">Ví dụ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border p-2 font-bold">Chủ ngữ (主)</td>
+                                        <td class="border p-2 text-center text-xl"> ═ </td>
+                                        <td class="border p-2">Đối tượng được trần thuật</td>
+                                        <td class="border p-2"><span class="hanzi"><b>他</b>去了。</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border p-2 font-bold">Vị ngữ (谓)</td>
+                                        <td class="border p-2 text-center text-xl"> ─ </td>
+                                        <td class="border p-2">Trần thuật, giải thích chủ ngữ</td>
+                                        <td class="border p-2"><span class="hanzi">他<b>去了</b>。</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border p-2 font-bold">Tân ngữ (宾)</td>
+                                        <td class="border p-2 text-center text-xl"> ~ </td>
+                                        <td class="border p-2">Đối tượng của hành động</td>
+                                        <td class="border p-2"><span class="hanzi">看<b>书</b></span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border p-2 font-bold">Định ngữ (定)</td>
+                                        <td class="border p-2 text-center text-xl"> ( ) </td>
+                                        <td class="border p-2">Tu sức, hạn chế cho Danh từ</td>
+                                        <td class="border p-2"><span class="hanzi"><b>(好)</b>人</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border p-2 font-bold">Trạng ngữ (状)</td>
+                                        <td class="border p-2 text-center text-xl"> [ ] </td>
+                                        <td class="border p-2">Tu sức cho Động/Tính từ</td>
+                                        <td class="border p-2"><span class="hanzi"><b>[都]</b>来</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border p-2 font-bold">Bổ ngữ (补)</td>
+                                        <td class="border p-2 text-center text-xl"> &lt; &gt; </td>
+                                        <td class="border p-2">Bổ sung ý nghĩa kết quả, mức độ...</td>
+                                        <td class="border p-2"><span class="hanzi">洗<b>&lt;干净&gt;</b></span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- 4. Từ loại -->
+                        <div id="sub-tuloai" class="sub-tab-content">
+                            <h2 class="text-2xl font-bold mb-4 border-b pb-2">4. Hệ thống Từ loại (词类)</h2>
+                            <p class="mb-4">Từ tiếng Hán được chia thành 2 loại lớn: Thực từ và Hư từ, dựa trên chức năng cú pháp.</p>
+                            
+                            <div class="space-y-4">
+                                <div class="bg-white border rounded shadow-sm">
+                                    <div class="bg-blue-600 text-white px-4 py-2 font-bold rounded-t">I. Thực từ (实词) - Có ý nghĩa từ vựng, làm thành phần câu</div>
+                                    <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <ul class="list-disc pl-5">
+                                            <li><strong>Danh từ (名词):</strong> <span class="hanzi">人, 桌子, 北京</span></li>
+                                            <li><strong>Động từ (动词):</strong> <span class="hanzi">跑, 看, 是, 存在</span></li>
+                                            <li><strong>Tính từ (形容词):</strong> <span class="hanzi">好, 美丽, 干净</span></li>
+                                        </ul>
+                                        <ul class="list-disc pl-5">
+                                            <li><strong>Số từ (数词):</strong> <span class="hanzi">一, 第一, 两</span></li>
+                                            <li><strong>Lượng từ (量词):</strong> <span class="hanzi">个, 本, 次</span></li>
+                                            <li><strong>Đại từ (代词):</strong> <span class="hanzi">我, 这, 谁</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white border rounded shadow-sm">
+                                    <div class="bg-red-600 text-white px-4 py-2 font-bold rounded-t">II. Hư từ (虚词) - Ý nghĩa ngữ pháp, KHÔNG làm thành phần câu chính</div>
+                                    <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <ul class="list-disc pl-5">
+                                            <li><strong>Phó từ (副词):</strong> <span class="hanzi">不, 很, 都</span> (Chỉ làm trạng ngữ)</li>
+                                            <li><strong>Giới từ (介词):</strong> <span class="hanzi">在, 把, 被</span> (Phải đi với tân ngữ)</li>
+                                            <li><strong>Liên từ (连词):</strong> <span class="hanzi">和, 因为, 所以</span></li>
+                                        </ul>
+                                        <ul class="list-disc pl-5">
+                                            <li><strong>Trợ từ (助词):</strong> <span class="hanzi">的, 了, 吗</span></li>
+                                            <li><strong>Thán từ (叹词):</strong> <span class="hanzi">啊, 哎呀</span></li>
+                                            <li><strong>Từ tượng thanh (拟声词):</strong> <span class="hanzi">轰隆, 砰</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. Dấu câu -->
+                        <div id="sub-daucau" class="sub-tab-content">
+                            <h2 class="text-2xl font-bold mb-4 border-b pb-2">5. Quy tắc Dấu câu (标点符号)</h2>
+                            <div class="bg-gray-100 p-4 rounded mb-4 text-sm">
+                                <p><strong>Lưu ý từ tài liệu:</strong> Dấu câu chiếm 1 ô (không gian), nằm ở góc dưới bên trái ô. KHÔNG xuất hiện ở đầu dòng mới (với điểm hiệu).</p>
+                                <p>Phần nửa trước của ngoặc kép, ngoặc đơn, ngoặc sách KHÔNG nằm ở cuối dòng. Nửa sau KHÔNG nằm ở đầu dòng.</p>
+                                <p>Dấu chấm lửng (……) và gạch ngang (——) chiếm 2 ô, KHÔNG được cắt làm đôi khi xuống dòng.</p>
+                            </div>
+                            
+                            <h3 class="font-bold text-lg mb-2">Các ký hiệu đặc biệt ít gặp:</h3>
+                            <ul class="list-none space-y-2">
+                                <li class="flex items-center gap-2"><span class="bg-gray-200 px-2 py-1 rounded">×</span> <strong>Ẩn húy hiệu (隐讳号):</strong> Dùng che giấu tên người, vật hoặc từ cấm.</li>
+                                <li class="flex items-center gap-2"><span class="bg-gray-200 px-2 py-1 rounded">□</span> <strong>Hư khuyết hiệu (虚缺号):</strong> Dùng biểu thị chữ bị thiếu hụt, không rõ.</li>
+                                <li class="flex items-center gap-2"><span class="bg-gray-200 px-2 py-1 rounded">＊</span> <strong>Chú thích hiệu (注释号):</strong> Trong tài liệu thường đặt trước câu biểu thị <em>câu sai (病句)</em>.</li>
+                                <li class="flex items-center gap-2 border border-black px-2 w-max">Tên người</li> <strong>Thị vong hiệu (示亡号):</strong> Bao quanh tên biểu thị người đã mất.
+                                <li class="flex items-center gap-2"><span class="bg-gray-200 px-2 py-1 rounded">’</span> <strong>Tỉnh niên hiệu (省年号):</strong> Rút gọn năm. VD: <span class="hanzi">’06 = 2006年</span>. Dùng dấu này thì phía sau KHÔNG thêm chữ "年".</li>
+                            </ul>
+                            
+                            <h3 class="font-bold text-lg mt-6 mb-2">Dấu câu khi viết dọc (直行书写):</h3>
+                            <ul class="list-disc pl-5">
+                                <li>Dấu ngắt câu: Đặt ở <strong>góc trên bên phải</strong> ô dưới chữ.</li>
+                                <li>Dấu nhấn mạnh: Đặt bên <strong>phải</strong> chữ.</li>
+                                <li>Dấu ngoặc sách: Đặt trên/dưới chữ (hoặc lượn sóng bên trái).</li>
+                                <li>Ngoặc kép đổi thành: ﹁ ﹂ hoặc ﹃ ﹄.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: LỖI SAI -->
+            <div id="tab-loi" class="tab-content">
+                <div class="bg-white p-6 rounded-xl shadow-sm mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6 border-l-4 border-red-500 pl-3">Các Lỗi Ngữ Pháp Thường Gặp (常见的语法错误)</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Lỗi 1 -->
+                        <div class="border rounded-lg overflow-hidden">
+                            <div class="bg-gray-100 p-3 font-bold border-b">1. Thiếu thành phần câu (Khuyết Chủ ngữ)</div>
+                            <div class="p-4 space-y-3">
+                                <div class="bg-red-50 p-2 rounded border border-red-100 flex gap-2">
+                                    <i class="fas fa-times text-red-500 mt-1"></i>
+                                    <div>
+                                        <p class="hanzi">通过这次学习，使我提高了认识。</p>
+                                        <p class="text-xs text-red-600 mt-1">Sai vì "通过" và "使" làm mất chủ ngữ "我".</p>
+                                    </div>
+                                </div>
+                                <div class="bg-green-50 p-2 rounded border border-green-100 flex gap-2">
+                                    <i class="fas fa-check text-green-500 mt-1"></i>
+                                    <div>
+                                        <p class="hanzi">通过这次学习，我提高了认识。</p>
+                                        <p class="text-xs text-green-700 mt-1">(Bỏ "使")</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lỗi 2 -->
+                        <div class="border rounded-lg overflow-hidden">
+                            <div class="bg-gray-100 p-3 font-bold border-b">2. Sai trật tự từ (Định ngữ / Trạng ngữ)</div>
+                            <div class="p-4 space-y-3">
+                                <div class="bg-red-50 p-2 rounded border border-red-100 flex gap-2">
+                                    <i class="fas fa-times text-red-500 mt-1"></i>
+                                    <div>
+                                        <p class="hanzi">他把书已经看完了。</p>
+                                        <p class="text-xs text-red-600 mt-1">Phó từ chỉ thời gian/phủ định phải đứng TRƯỚC giới từ "把".</p>
+                                    </div>
+                                </div>
+                                <div class="bg-green-50 p-2 rounded border border-green-100 flex gap-2">
+                                    <i class="fas fa-check text-green-500 mt-1"></i>
+                                    <div>
+                                        <p class="hanzi">他已经把书看完了。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lỗi 3 -->
+                        <div class="border rounded-lg overflow-hidden">
+                            <div class="bg-gray-100 p-3 font-bold border-b">3. Kết hợp sai từ loại</div>
+                            <div class="p-4 space-y-3">
+                                <div class="bg-red-50 p-2 rounded border border-red-100 flex gap-2">
+                                    <i class="fas fa-times text-red-500 mt-1"></i>
+                                    <div>
+                                        <p class="hanzi">他的脾气很忽然。</p>
+                                        <p class="text-xs text-red-600 mt-1">"忽然" là phó từ, không thể làm vị ngữ hoặc được "很" tu sức (như tính từ "突然").</p>
+                                    </div>
+                                </div>
+                                <div class="bg-green-50 p-2 rounded border border-green-100 flex gap-2">
+                                    <i class="fas fa-check text-green-500 mt-1"></i>
+                                    <div>
+                                        <p class="hanzi">他的脾气很突然。/ 他忽然生气了。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lỗi 4 -->
+                        <div class="border rounded-lg overflow-hidden">
+                            <div class="bg-gray-100 p-3 font-bold border-b">4. Trùng lặp ý nghĩa</div>
+                            <div class="p-4 space-y-3">
+                                <div class="bg-red-50 p-2 rounded border border-red-100 flex gap-2">
+                                    <i class="fas fa-times text-red-500 mt-1"></i>
+                                    <div>
+                                        <p class="hanzi">大约有五十个人左右。</p>
+                                        <p class="text-xs text-red-600 mt-1">"大约" và "左右" đều biểu thị ước lượng, dùng cùng lúc là thừa thãi.</p>
+                                    </div>
+                                </div>
+                                <div class="bg-green-50 p-2 rounded border border-green-100 flex gap-2">
+                                    <i class="fas fa-check text-green-500 mt-1"></i>
+                                    <div>
+                                        <p class="hanzi">大约有五十个人。 / 有五十个人左右。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: ÔN TẬP -->
+            <div id="tab-ontap" class="tab-content">
+                <div class="bg-white p-6 rounded-xl shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-bold text-gray-800 border-l-4 border-blue-500 pl-3">Thi Trắc Nghiệm Tổng Hợp</h2>
+                        <span id="quiz-progress" class="text-sm font-bold bg-blue-100 text-blue-800 py-1 px-3 rounded-full">Câu 1 / 50</span>
+                    </div>
+                    
+                    <div class="text-sm text-gray-500 mb-6 bg-gray-50 p-3 rounded">
+                        <i class="fas fa-info-circle text-blue-500 mr-1"></i> <strong>Lưu ý:</strong> Ngân hàng đề thi hiện có <strong>50 câu hỏi</strong> bám sát trọng tâm (chiếm giới hạn tài nguyên tối ưu của một file Web tĩnh). Bạn có thể thêm số lượng câu hỏi trong Source Code `const quizData = [...]` lên tới 150 câu dễ dàng.
+                    </div>
+
+                    <!-- Quiz Intro/Outro Screens -->
+                    <div id="quiz-start-screen" class="text-center py-10 active">
+                        <i class="fas fa-tasks text-5xl text-blue-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Sẵn sàng kiểm tra kiến thức?</h3>
+                        <p class="text-gray-600 mb-6">Bài trắc nghiệm bao gồm các câu hỏi về đơn vị ngữ pháp, từ loại, thành phần câu và dấu câu.</p>
+                        <button onclick="startQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition transform hover:scale-105">
+                            Bắt đầu làm bài
+                        </button>
+                    </div>
+
+                    <div id="quiz-result-screen" class="text-center py-10 hidden">
+                        <i class="fas fa-trophy text-6xl text-yellow-400 mb-4"></i>
+                        <h3 class="text-3xl font-bold mb-2">Hoàn thành!</h3>
+                        <p class="text-xl mb-6">Điểm số của bạn: <span id="final-score" class="font-bold text-blue-600">0</span> / <span id="total-questions">0</span></p>
+                        <div id="result-message" class="text-gray-600 mb-6 italic"></div>
+                        <button onclick="resetQuiz()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-6 rounded mr-2 transition">
+                            Làm lại từ đầu
+                        </button>
+                    </div>
+
+                    <!-- Quiz Question Container -->
+                    <div id="quiz-container" class="hidden">
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6">
+                            <div id="progress-bar-fill" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+
+                        <div class="mb-6">
+                            <h3 id="question-text" class="text-lg font-medium text-gray-900 leading-relaxed">Nội dung câu hỏi?</h3>
+                        </div>
+
+                        <div id="options-container" class="space-y-3 mb-6">
+                            <!-- Options rendered via JS -->
+                        </div>
+
+                        <!-- Explanation Box -->
+                        <div id="explanation-box" class="hidden bg-blue-50 border border-blue-200 p-4 rounded-lg mb-6">
+                            <p class="font-bold text-blue-800 mb-1"><i class="fas fa-lightbulb text-yellow-500 mr-2"></i>Giải thích:</p>
+                            <p id="explanation-text" class="text-sm text-blue-900"></p>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button id="next-btn" onclick="nextQuestion()" class="hidden bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded transition disabled:opacity-50">
+                                Câu tiếp theo <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: TỔNG KẾT -->
+            <div id="tab-tongket" class="tab-content">
+                <div class="bg-gradient-to-br from-blue-600 to-indigo-800 text-white p-8 rounded-xl shadow-lg relative overflow-hidden">
+                    <div class="absolute top-0 right-0 opacity-10">
+                        <i class="fas fa-check-circle" style="font-size: 200px; transform: translate(30%, -20%);"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold mb-4 relative z-10">Tổng kết Chương 4</h2>
+                    <p class="text-blue-100 text-lg mb-6 relative z-10">Những điểm cốt lõi cần ghi nhớ về Ngữ pháp Hán ngữ Hiện đại:</p>
+                    
+                    <ul class="space-y-4 relative z-10 text-white text-md">
+                        <li class="flex gap-3">
+                            <i class="fas fa-star text-yellow-300 mt-1"></i>
+                            <div><strong>Bản chất Ngữ pháp:</strong> Là quy tắc tổ hợp, có tính trừu tượng, ổn định và tính dân tộc (VD: Định ngữ luôn đứng trước trong tiếng Hán).</div>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="fas fa-star text-yellow-300 mt-1"></i>
+                            <div><strong>Hệ thống 4 cấp đơn vị:</strong> Ngữ tố (nhỏ nhất có nghĩa) ➔ Từ (tạo câu độc lập) ➔ Cụm từ (tổ hợp) ➔ Câu (biểu đạt trọn vẹn).</div>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="fas fa-star text-yellow-300 mt-1"></i>
+                            <div><strong>Phân loại từ:</strong> Thực từ (có nghĩa thực, làm thành phần câu) vs Hư từ (chỉ có nghĩa ngữ pháp, liên kết).</div>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="fas fa-star text-yellow-300 mt-1"></i>
+                            <div><strong>Trật tự câu cơ bản:</strong> [Trạng] (Định) <u>Chủ</u> [Trạng] <u>Vị</u> &lt;Bổ&gt; (Định) <u>Tân</u>.</div>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="fas fa-star text-yellow-300 mt-1"></i>
+                            <div><strong>Quy tắc trình bày:</strong> Dấu câu chấm ngắt (.,?!) không đứng đầu dòng. Ký hiệu đặc biệt ('06, 口, ×) có quy tắc dùng nghiêm ngặt.</div>
+                        </li>
+                    </ul>
+
+                    <div class="mt-8 pt-6 border-t border-blue-400/30 text-center relative z-10">
+                        <p class="italic text-blue-100">"Học ngữ pháp không phải để thuộc lòng quy tắc, mà để vận dụng linh hoạt tạo ra ngôn ngữ chuẩn xác."</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- UI Navigation Logic ---
+        function openTab(tabId, btn) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            // Remove active state from buttons
+            document.querySelectorAll('.main-tab-btn').forEach(el => {
+                el.classList.remove('active', 'text-blue-600', 'border-blue-600');
+                el.classList.add('text-gray-500', 'border-transparent');
+            });
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            // Add active state to clicked button
+            btn.classList.remove('text-gray-500', 'border-transparent');
+            btn.classList.add('active', 'text-blue-600', 'border-blue-600');
+        }
+
+        function openSubTab(subTabId, btn) {
+            document.querySelectorAll('.sub-tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.sub-tab-btn').forEach(el => {
+                el.classList.remove('active', 'bg-blue-50', 'text-blue-700');
+                el.classList.add('text-gray-700', 'hover:bg-gray-100');
+            });
+            
+            document.getElementById(subTabId).classList.add('active');
+            
+            btn.classList.remove('text-gray-700', 'hover:bg-gray-100');
+            btn.classList.add('active', 'bg-blue-50', 'text-blue-700');
+        }
+
+        // --- Quiz Data (50 High-Quality Questions) ---
+        // You can expand this array up to 150 using the same object structure.
+        const quizData = [
+            // Khái quát & Đơn vị (1-10)
+            { q: "Ngữ pháp là gì?", options: ["Là hệ thống từ vựng của ngôn ngữ", "Là quy tắc tổ hợp các đơn vị ngôn ngữ", "Là ngữ âm và thanh điệu", "Là chữ viết của ngôn ngữ"], answer: 1, explanation: "Ngữ pháp là quy luật cấu trúc của ngôn ngữ, chuyên chỉ quy tắc cấu tạo thành từ, cụm từ, câu." },
+            { q: "Đặc điểm nào KHÔNG phải là tính chất của ngữ pháp?", options: ["Tính trừu tượng", "Tính ổn định", "Tính thay đổi nhanh chóng", "Tính dân tộc"], answer: 2, explanation: "Ngữ pháp có tính ổn định rất cao, biến đổi rất chậm chạp so với từ vựng." },
+            { q: "Cấp độ đơn vị ngữ pháp nhỏ nhất có âm và nghĩa là gì?", options: ["Câu (句子)", "Cụm từ (短语)", "Ngữ tố (语素)", "Từ (词)"], answer: 2, explanation: "Ngữ tố (语素) là đơn vị ngôn ngữ nhỏ nhất mang ý nghĩa." },
+            { q: "Đơn vị ngữ pháp nhỏ nhất có thể vận dụng độc lập để tạo câu là:", options: ["Ngữ tố", "Từ", "Cụm từ", "Âm tiết"], answer: 1, explanation: "Từ (词) là đơn vị nhỏ nhất có thể vận dụng độc lập." },
+            { q: "Trong câu '我不吃糖', '糖' đóng vai trò gì?", options: ["Chủ ngữ", "Vị ngữ", "Tân ngữ", "Trạng ngữ"], answer: 2, explanation: "'糖' (kẹo) là đối tượng chịu tác động của hành động '吃' (ăn), nên là Tân ngữ." },
+            { q: "Tiếng Hán quy định định ngữ đứng ở vị trí nào so với trung tâm ngữ?", options: ["Luôn đứng sau", "Luôn đứng trước", "Có thể trước hoặc sau", "Giữa câu"], answer: 1, explanation: "Tiếng Hán định ngữ luôn đứng trước trung tâm ngữ (VD: 很好的人), thể hiện tính dân tộc của ngữ pháp." },
+            { q: "Câu '糖，我不吃' là loại câu gì xét về cấu trúc ý nghĩa?", options: ["Câu sai ngữ pháp", "Câu có tân ngữ đảo lên làm chủ đề", "Câu không có chủ ngữ", "Câu sai trật tự từ"], answer: 1, explanation: "Đây là câu đúng, tân ngữ '糖' được đưa lên đầu làm chủ đề." },
+            { q: "Ngữ pháp bao gồm mấy cấp độ đơn vị chính?", options: ["2", "3", "4", "5"], answer: 2, explanation: "Bao gồm 4 cấp: Ngữ tố, Từ, Cụm từ, Câu." },
+            { q: "Chức năng chính của Câu (句子) là gì?", options: ["Chỉ định sự vật", "Biểu đạt một ý nghĩ trọn vẹn, có ngữ điệu", "Kết nối các từ", "Tu sức cho danh từ"], answer: 1, explanation: "Câu phải có ngắt nghỉ, có ngữ điệu và truyền đạt thông tin trọn vẹn." },
+            { q: "Từ '伟大' (vĩ đại) là đơn vị gì?", options: ["Ngữ tố", "Từ", "Cụm từ", "Câu"], answer: 1, explanation: "Đó là một 'Từ' cấu tạo bởi 2 ngữ tố '伟' và '大'." },
+
+            // Từ loại (11-25)
+            { q: "Thực từ (实词) khác Hư từ (虚词) ở điểm cơ bản nào?", options: ["Có thể làm thành phần câu", "Không có ý nghĩa từ vựng", "Luôn đứng cuối câu", "Chỉ dùng để nối"], answer: 0, explanation: "Thực từ có ý nghĩa từ vựng thực tế và có thể đảm nhiệm các thành phần chính trong câu." },
+            { q: "Từ nào sau đây là Đại từ (代词)?", options: ["看 (nhìn)", "我们 (chúng tôi)", "美丽 (đẹp)", "的 (của)"], answer: 1, explanation: "'我们' là đại từ nhân xưng." },
+            { q: "Phó từ (副词) trong câu thường đảm nhiệm chức năng gì?", options: ["Chủ ngữ", "Tân ngữ", "Trạng ngữ", "Định ngữ"], answer: 2, explanation: "Phó từ (như 很, 都, 不) chủ yếu làm trạng ngữ tu sức cho động/tính từ." },
+            { q: "Từ '因为' (Bởi vì) thuộc từ loại nào?", options: ["Phó từ", "Giới từ", "Liên từ", "Trợ từ"], answer: 2, explanation: "Nó dùng để nối các mệnh đề, biểu thị quan hệ nhân quả." },
+            { q: "Từ loại nào sau đây thuộc nhóm Hư từ?", options: ["Danh từ", "Động từ", "Số từ", "Trợ từ"], answer: 3, explanation: "Trợ từ (như 的, 了, 吗) là hư từ, chỉ biểu thị quan hệ ngữ pháp." },
+            { q: "Động từ biểu thị sự tồn tại, xuất hiện, biến mất (như 有, 发生, 存在) thuộc loại:", options: ["Động từ năng nguyện", "Động từ xu hướng", "Động từ tồn hiện", "Động từ cập vật"], answer: 2, explanation: "Chúng được xếp vào nhóm động từ tồn hiện." },
+            { q: "Trong cụm '一个人', '个' là từ loại gì?", options: ["Danh từ", "Đại từ", "Lượng từ", "Số từ"], answer: 2, explanation: "'个' là lượng từ phổ biến nhất trong tiếng Hán." },
+            { q: "Tính từ có thể trực tiếp làm vị ngữ trong tiếng Hán không?", options: ["Không bao giờ", "Có thể", "Chỉ khi có động từ '是'", "Chỉ trong câu nghi vấn"], answer: 1, explanation: "Tính từ hoàn toàn có thể làm vị ngữ (VD: 他很高)." },
+            { q: "Giới từ (介词) như '在', '从', '把' luôn phải kết hợp với gì để tạo thành cụm giới từ?", options: ["Động từ", "Tính từ", "Danh từ / Đại từ (Tân ngữ của giới từ)", "Phó từ"], answer: 2, explanation: "Giới từ không đứng độc lập mà phải có tân ngữ đi kèm tạo thành cụm giới giới - tân." },
+            { q: "Từ '啊' (A) đứng đầu câu bộc lộ cảm xúc thuộc từ loại nào?", options: ["Thán từ", "Trợ từ", "Tượng thanh", "Phó từ"], answer: 0, explanation: "Biểu thị cảm thán, hô ứng." },
+            { q: "Động từ năng nguyện (能愿动词) như '能, 会, 应该' thường đứng ở đâu?", options: ["Sau tân ngữ", "Trước danh từ", "Trước động từ chính", "Cuối câu"], answer: 2, explanation: "Chúng đứng trước động từ để biểu thị khả năng, nguyện vọng." },
+            { q: "Từ '轰隆' (ùng ùng) mô tả âm thanh thuộc loại từ nào?", options: ["Thán từ", "Từ tượng thanh (拟声词)", "Tính từ", "Phó từ"], answer: 1, explanation: "Mô phỏng âm thanh tự nhiên." },
+            { q: "Sự khác biệt giữa '不' và '没'?", options: ["Đều phủ định hành động xảy ra trong quá khứ", "'不' phủ định ý muốn/sự thật; '没' phủ định sự tồn tại/hoàn thành", "Không có khác biệt", "'不' là động từ, '没' là phó từ"], answer: 1, explanation: "'不' thường dùng cho hiện tại/tương lai hoặc thói quen, '没' dùng cho quá khứ hoặc sở hữu." },
+            { q: "Từ '的', '地', '得' được gọi chung là gì?", options: ["Liên từ", "Trợ từ kết cấu", "Trợ từ ngữ khí", "Thán từ"], answer: 1, explanation: "Chúng kết nối các thành phần câu (Định ngữ, Trạng ngữ, Bổ ngữ)." },
+            { q: "Danh từ có thể nhận sự tu sức của Phó từ (như '不', '很') không?", options: ["Thường xuyên", "Về cơ bản là KHÔNG", "Tùy trường hợp", "Luôn luôn"], answer: 1, explanation: "Theo quy tắc chung, danh từ không nhận phó từ tu sức (trừ vài ngoại lệ đặc thù trong văn phong hiện đại)." },
+
+            // Thành phần câu & Trật tự từ (26-40)
+            { q: "Ký hiệu ' ( ) ' dùng để phân tích thành phần nào trong câu?", options: ["Chủ ngữ", "Định ngữ", "Trạng ngữ", "Bổ ngữ"], answer: 1, explanation: "Ký hiệu quy ước ( ) dành cho Định ngữ." },
+            { q: "Thành phần đứng sau Động từ/Tính từ, bổ sung ý nghĩa kết quả, mức độ, xu hướng gọi là:", options: ["Tân ngữ", "Trạng ngữ", "Định ngữ", "Bổ ngữ (补语)"], answer: 3, explanation: "Bổ ngữ (đánh dấu bằng < >) đứng sau trung tâm ngữ để bổ nghĩa." },
+            { q: "Trong câu '我买了一本书', '一本书' làm thành phần gì?", options: ["Chủ ngữ", "Tân ngữ", "Bổ ngữ", "Định ngữ"], answer: 1, explanation: "Nó là đối tượng của động từ '买' (mua)." },
+            { q: "Trật tự đúng của câu có trạng ngữ thời gian và địa điểm:", options: ["Chủ + Thời gian + Địa điểm + Hành động", "Hành động + Thời gian + Địa điểm", "Chủ + Địa điểm + Thời gian + Hành động", "Địa điểm + Hành động + Thời gian"], answer: 0, explanation: "Trạng ngữ thời gian lớn thường đứng trước địa điểm, và đều đứng trước hành động (S + Time + Place + V)." },
+            { q: "Xác định Trạng ngữ trong câu: '大家[都]很认真地听讲。'", options: ["大家", "认真地", "听讲", "[都] và 很认真地"], answer: 3, explanation: "Cả phó từ '都' và cụm từ '很认真地' đều làm trạng ngữ tu sức cho động từ '听讲'." },
+            { q: "Câu chữ '把' (把字句) yêu cầu vị ngữ động từ phải như thế nào?", options: ["Động từ đơn âm tiết", "Động từ không mang tân ngữ", "Động từ cập vật có sự xử lý, tác động, không được đứng trơ trọi", "Động từ tâm lý"], answer: 2, explanation: "Vị ngữ trong câu chữ 把 phải là động từ mang tính tác động và thường có thành phần khác đi kèm (như 了, bổ ngữ)." },
+            { q: "Trong câu bị động chữ '被' (被字句), đối tượng chịu tác động đứng ở đâu?", options: ["Làm tân ngữ đứng cuối câu", "Làm chủ ngữ đứng đầu câu", "Đứng sau giới từ 被", "Đứng sau động từ"], answer: 1, explanation: "Cấu trúc: Người chịu tác động (Chủ ngữ) + 被 + Người tác động + Hành động." },
+            { q: "Câu sai: '我见面他了'. Sửa lại đúng là:", options: ["我他见面了", "见面他我了", "我和他见面了", "我见面了被他"], answer: 2, explanation: "'见面' là động từ ly hợp (đã chứa tân ngữ), không thể mang tân ngữ '他' theo sau. Phải dùng giới từ '和/跟'." },
+            { q: "Câu '他高兴得跳了起来', thành phần '跳了起来' là:", options: ["Vị ngữ thứ 2", "Bổ ngữ trạng thái", "Tân ngữ", "Trạng ngữ"], answer: 1, explanation: "Đứng sau trợ từ '得' bổ sung mức độ/trạng thái cho '高兴'." },
+            { q: "Trong câu động từ vị ngữ, Trạng ngữ có thể đứng TRƯỚC Chủ ngữ không?", options: ["Không bao giờ", "Có, thường là trạng ngữ chỉ thời gian hoặc địa điểm, bối cảnh", "Có, nhưng chỉ là phó từ", "Tất cả các trạng ngữ đều được"], answer: 1, explanation: "VD: '昨天，他去北京了' (Hôm qua, anh ấy đi Bắc Kinh)." },
+            { q: "Thành phần nòng cốt của một câu đơn tối giản là:", options: ["Chủ ngữ + Trạng ngữ", "Chủ ngữ + Vị ngữ", "Vị ngữ + Tân ngữ", "Chỉ cần Động từ"], answer: 1, explanation: "Khung cơ bản nhất là Chủ + Vị (S - V)." },
+            { q: "Câu '有人找你' thuộc loại câu gì?", options: ["Câu tồn hiện", "Câu chữ 把", "Câu kiêm ngữ", "Câu liên động"], answer: 2, explanation: "'人' vừa là tân ngữ của '有', vừa là chủ ngữ của '找'." },
+            { q: "Từ '的' dùng để nối giữa thành phần nào?", options: ["Động từ và Bổ ngữ", "Trạng ngữ và Động từ", "Định ngữ và Danh từ trung tâm", "Hai câu đơn"], answer: 2, explanation: "Cấu trúc: Định ngữ + 的 + Danh từ." },
+            { q: "Câu sai: '我喝不酒'. Sửa đúng là:", options: ["我不喝酒", "不我喝酒", "我酒不喝", "我喝酒不"], answer: 0, explanation: "Phó từ phủ định '不' phải đứng trước động từ '喝'." },
+            { q: "Dấu ngắt câu (điểm hiệu) chiếm vị trí nào trong ô vuông (khi viết dọc)?", options: ["Giữa ô", "Góc trên bên phải", "Góc dưới bên trái", "Không chiếm ô nào"], answer: 1, explanation: "Theo sách quy định, khi viết dọc, dấu nằm ở góc trên bên phải của ô dưới chữ." },
+
+            // Dấu câu & Lỗi sai (41-50)
+            { q: "Dấu phẩy, dấu chấm, dấu hỏi CÓ THỂ xuất hiện ở đầu một dòng mới không?", options: ["Có", "Không", "Tùy ý tác giả", "Chỉ dấu chấm hỏi được"], answer: 1, explanation: "Các dấu ngắt câu (点号) không được đặt ở đầu dòng." },
+            { q: "Dấu chấm lửng (……) và gạch ngang (——) chiếm mấy ô chữ?", options: ["1", "2", "3", "4"], answer: 1, explanation: "Chúng chiếm 2 ô và không được cắt làm đôi khi xuống dòng." },
+            { q: "Ký hiệu '×' trong văn bản Hán ngữ gọi là gì?", options: ["Dấu nhân", "Ẩn húy hiệu (隐讳号)", "Dấu sai", "Dấu gạch bỏ"], answer: 1, explanation: "Dùng để thay thế cho tên gọi hoặc từ bị kiêng kị/che giấu." },
+            { q: "Ký hiệu '□' gọi là Hư khuyết hiệu, dùng để làm gì?", options: ["Đánh dấu chọn", "Biểu thị đoạn văn mới", "Biểu thị chữ bị mất, thiếu hụt không đọc được", "Biểu thị ô điền chữ"], answer: 2, explanation: "Thường dùng trong các văn bản cổ bị rách, mờ chữ." },
+            { q: "Trong tài liệu ngữ pháp, ký hiệu '＊' đặt trước một câu có nghĩa là gì?", options: ["Câu quan trọng", "Câu sai (病句)", "Câu ví dụ", "Chú thích chân trang"], answer: 1, explanation: "Chú thích hiệu (注释号) thường dùng để đánh dấu câu vi phạm quy tắc ngữ pháp." },
+            { q: "Thị vong hiệu (示亡号) được dùng như thế nào?", options: ["Đóng khung quanh tên người (đã mất)", "Gạch chân tên", "In đậm tên", "Đặt dấu thập sau tên"], answer: 0, explanation: "Được vẽ khung bao quanh tên họ." },
+            { q: "Tỉnh niên hiệu (省年号) '’' dùng để viết tắt năm. Khi dùng, phía sau có được thêm chữ '年' không?", options: ["Bắt buộc phải thêm", "KHÔNG được xuất hiện chữ '年' hoặc '年度'", "Có thể thêm hoặc không", "Chỉ thêm khi ở đầu câu"], answer: 1, explanation: "Ví dụ: '’06' = '2006年'. Đã có '’' thì không viết thêm '年'." },
+            { q: "Lỗi '他把作业没写完' là lỗi gì?", options: ["Thiếu chủ ngữ", "Sai vị trí tân ngữ", "Sai vị trí phó từ phủ định", "Thừa chữ 把"], answer: 2, explanation: "Phó từ '没' phải đứng trước '把'. Đúng: 他没把作业写完." },
+            { q: "Nửa trước của ngoặc kép (“) KHÔNG được phép đặt ở đâu?", options: ["Đầu câu", "Cuối một dòng (行末)", "Giữa câu", "Sau dấu hai chấm"], answer: 1, explanation: "Nửa trước không đặt cuối dòng, nửa sau không đặt đầu dòng kế tiếp." },
+            { q: "Khi viết dọc (直行), dấu ngoặc kép thường được đổi thành dấu gì?", options: ["『 』 hoặc 「 」", "( )", "【 】", "《 》"], answer: 0, explanation: "Viết dọc dùng ngoặc kép góc (二刁、二飞)." }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        // --- Quiz Logic ---
+        function startQuiz() {
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-start-screen').classList.remove('active');
+            
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-container').classList.add('active');
+            
+            // Randomize questions if you want, but here we keep them ordered.
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = quizData[currentQuestionIndex];
+            document.getElementById('question-text').innerHTML = `<strong>Câu ${currentQuestionIndex + 1}:</strong> ${q.q}`;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full text-left p-4 border rounded-lg bg-white shadow-sm font-medium';
+                btn.innerHTML = `<span class="inline-block w-6 font-bold text-blue-500">${String.fromCharCode(65 + index)}.</span> ${opt}`;
+                btn.onclick = () => selectOption(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quiz-progress').innerText = `Câu ${currentQuestionIndex + 1} / ${quizData.length}`;
+            
+            // Update progress bar
+            const progress = ((currentQuestionIndex) / quizData.length) * 100;
+            document.getElementById('progress-bar-fill').style.width = `${progress}%`;
+
+            // Reset UI
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('explanation-box').classList.add('hidden');
+            selectedOption = null;
+        }
+
+        function selectOption(index, btn) {
+            if (selectedOption !== null) return; // Prevent multiple clicks
+
+            selectedOption = index;
+            const q = quizData[currentQuestionIndex];
+            const isCorrect = (index === q.answer);
+
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach((b, i) => {
+                b.disabled = true; // disable all
+                if (i === q.answer) {
+                    b.classList.add('correct'); // Highlight correct answer always
+                } else if (i === index && !isCorrect) {
+                    b.classList.add('wrong'); // Highlight wrong selection
+                }
+            });
+
+            if (isCorrect) score++;
+
+            // Show explanation
+            document.getElementById('explanation-text').innerHTML = q.explanation;
+            document.getElementById('explanation-box').classList.remove('hidden');
+            
+            // Show next button
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('active');
+            
+            const resultScreen = document.getElementById('quiz-result-screen');
+            resultScreen.classList.remove('hidden');
+            resultScreen.classList.add('active');
+
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('total-questions').innerText = quizData.length;
+
+            const percentage = score / quizData.length;
+            let msg = "";
+            if(percentage === 1) msg = "Tuyệt hảo! Bạn đã nắm vững toàn bộ kiến thức ngữ pháp chương 4.";
+            else if(percentage >= 0.8) msg = "Rất xuất sắc! Bạn hiểu bài rất tốt.";
+            else if(percentage >= 0.5) msg = "Khá tốt, nhưng hãy xem lại phần lý thuyết và lỗi sai nhé.";
+            else msg = "Bạn cần phải ôn tập lại lý thuyết kỹ hơn từ Sơ đồ tổng thể.";
+
+            document.getElementById('result-message').innerText = msg;
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-start-screen').classList.remove('hidden');
+            document.getElementById('quiz-start-screen').classList.add('active');
+        }
+    </script>
+</body>
+</html>
